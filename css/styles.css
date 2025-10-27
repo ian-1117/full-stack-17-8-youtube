@@ -1,0 +1,252 @@
+/* ----- 1. 기본 & 공통 스타일 ----- */
+  :root {
+    /* 색상 변수: 색상 변경 */
+    --main-bg-color: #f9f9f9;
+    --header-bg-color: #ffffff;
+    --text-color: #030303;
+    --subtext-color: #606060;
+    --border-color: #cccccc;
+}
+
+* {
+    /* 모든 요소의 여백과 테두리 계산법을 통일 */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* 구글 폰트인 Roboto를 사용 (없으면 기본 sans-serif) */
+    background-color: var(--main-bg-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* 링크의 색상을 부모 요소와 동일하게 */
+}
+
+/* ----- 2. 헤더 ----- */
+.header {
+    display: flex; /* 요소들을 가로로 배치 */
+    justify-content: space-between; /* 요소들 사이에 균등한 간격 */
+    align-items: center; /* 요소들을 세로 중앙에 정렬 */
+    padding: 0 24px;
+    height: 56px;
+    background-color: var(--header-bg-color);
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky; /* 스크롤해도 상단에 고정 */
+    top: 0;
+    z-index: 10;
+}
+
+.header__left, .header__right {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* 아이콘 사이 간격 */
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.header__center {
+    display: flex;
+    align-items: center; /* 세로 중앙 정렬 */
+    width: 40%; /* 원하는 너비로 조절 */
+
+}
+
+/* input과 키보드 아이콘을 감싸는 컨테이너 */
+.search-container {
+    display: flex; /* 내부 요소(input, icon)를 가로로 정렬 */
+    align-items: center;
+    flex-grow: 1; /* 남는 공간을 모두 차지하도록 설정 */
+    border: 1px solid #ccc;
+    border-right: none; /* 오른쪽 테두리는 버튼에 적용 */
+    border-radius: 40px 0 0 40px; /* 왼쪽 모서리만 둥글게 */
+}
+
+/* 검색 텍스트 입력창 */
+.search-bar {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    outline: none;
+    background-color: transparent; /* 배경색 투명하게 */
+    font-size: 16px;
+}
+
+
+/* 키보드 아이콘 */
+.keyboard-icon {
+    color: #606060;
+    padding: 0 12px; /* 아이콘 좌우 여백 */
+    cursor: pointer;
+}
+
+/* 검색 버튼 */
+.search-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px; /* 버튼 좌우 여백 */
+    border: 1px solid #ccc;
+    border-radius: 0 40px 40px 0; /* 오른쪽 모서리만 둥글게 */
+    background-color: #f8f8f8;
+    cursor: pointer;
+    /* 버튼의 높이를 input과 맞추기 위해 추가 */
+    align-self: stretch; 
+}
+
+/* 검색 버튼 안의 돋보기 아이콘 */
+.search-button i {
+    font-size: 18px;
+    color: #333;
+}
+
+.microphone-icon{
+   padding: 0 12px;
+   cursor: pointer; 
+}
+
+/* ----- 3. 메인 콘텐츠 (사이드바 + 비디오 그리드) ----- */
+.main-container {
+    display: flex;
+}
+
+/* ----- 4. 사이드바 ----- */
+.sidebar {
+    width: 240px;
+    padding: 20px 10px;
+    background-color: var(--header-bg-color);
+    height: calc(100vh - 56px); /* 헤더 높이를 뺀 나머지 전체 */
+    position: sticky;
+    top: 56px;
+}
+.menu-master {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 17px;
+    font-weight: bold;
+}    
+
+.mic-container {
+  display: flex; /* 아이콘을 중앙에 배치하기 위함 */
+  justify-content: center;
+  align-items: center;
+
+  width: 40px;  /* 원의 너비 */
+  height: 40px; /* 원의 높이 */
+  margin-left: 10px; /* 검색창과의 간격 */
+
+  background-color: #f0f0f0; /* 배경색 */
+  border-radius: 50%; /* 완벽한 원으로 만들기 */
+  cursor: pointer; /* 마우스를 올리면 손가락 모양으로 변경 */
+}
+
+/* 마이크 아이콘 자체의 스타일 */
+.microphone-icon {
+  font-size: 16px;
+  color: #333;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background-color: #f2f2f2;
+}
+
+.menu-item.active {
+    background-color: #e5e5e5;
+    font-weight: bold;
+}
+
+.menu-item i {
+    width: 30px; /* 아이콘이 차지할 공간 확보 */
+    font-size: 18px;
+    margin-right: 20px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    margin: 10px 0;
+}
+
+/* ----- 5. 비디오 그리드 ----- */
+.video-grid {
+    flex-grow: 1; /* 남은 공간을 모두 차지 */
+    padding: 24px;
+    display: grid;
+    /* 1fr은 동일한 비율을 의미, 최소 280px 너비를 확보하고 공간이 남으면 4열로 채움 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 16px; /* 행과 열 사이의 간격 */
+    align-content: start;
+}
+
+/* ----- 6. 개별 비디오 카드 ----- */
+.video-card {
+    display: flex;
+    flex-direction: column; /* 요소들을 세로로 배치 */
+}
+
+.video-thumbnail {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.video-details {
+    display: flex;
+}
+
+.channel-avatar img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.video-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    
+    /* --- 이 부분이 제목 생략 기능의 핵심입니다 --- */
+
+    /* 1. 영역을 벗어나는 텍스트를 숨깁니다. */
+    overflow: hidden; 
+
+    /* 2. 텍스트를 담는 박스의 정렬 방향을 수직으로 설정합니다. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+
+   
+}
+
+.channel-name, .video-metadata {
+    font-size: 14px;
+    color: var(--subtext-color);
+}
+
+.footer-space {
+  height: 200px;
+}
